@@ -26,6 +26,7 @@
             font-family: 'Inter', 'Noto Sans JP', sans-serif;
             color: #1e293b;
         }
+        
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -205,31 +206,43 @@
           return (
             <div className="min-h-screen p-4 md:p-8 flex justify-center items-start font-sans">
               <div className="w-full max-w-6xl bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] overflow-hidden flex flex-col border border-slate-200">
-                <div className="bg-gradient-to-r from-slate-800 to-slate-600 p-5 flex justify-between items-center text-white flex-wrap gap-4">
-                  <h1 className="text-xl md:text-2xl font-bold flex items-center gap-3 tracking-wide">
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                    {t.title}
-                  </h1>
-                  <div className="flex items-center gap-4">
-                    <div className="text-xs bg-slate-900/50 border border-slate-500/50 px-3 py-1.5 rounded-full text-slate-200 hidden sm:block">
-                      {t.notice}
-                    </div>
-                    <div className="relative">
-                      <select 
-                        value={lang} 
-                        onChange={(e) => setLang(e.target.value)}
-                        className="appearance-none bg-slate-700/80 hover:bg-slate-700 text-white text-sm font-semibold border border-slate-500/50 rounded-lg pl-4 pr-10 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all cursor-pointer"
+                
+                <div className="bg-gradient-to-r from-slate-800 to-slate-600 p-5 flex flex-col xl:flex-row justify-between items-start xl:items-center text-white gap-5 xl:gap-4">
+                  <div className="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6 w-full xl:w-auto">
+                    <h1 className="text-xl md:text-2xl font-bold flex items-center gap-3 tracking-wide">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                      </svg>
+                      {t.title}
+                    </h1>
+                    
+                    <div className="flex bg-slate-900/40 p-1 rounded-lg border border-slate-600/50 w-full sm:w-auto overflow-x-auto">
+                      <button 
+                        onClick={() => setLang('ja')}
+                        className={`flex-1 sm:flex-none px-4 py-1.5 text-sm font-bold rounded-md transition-all ${lang === 'ja' ? 'bg-emerald-500 text-white shadow-md' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}
                       >
-                        <option value="ja">日本語</option>
-                        <option value="en">English</option>
-                        <option value="ko">한국어</option>
-                      </select>
-                      <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-300">
-                        <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
-                      </div>
+                        日本語
+                      </button>
+                      <button 
+                        onClick={() => setLang('en')}
+                        className={`flex-1 sm:flex-none px-4 py-1.5 text-sm font-bold rounded-md transition-all ${lang === 'en' ? 'bg-emerald-500 text-white shadow-md' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}
+                      >
+                        English
+                      </button>
+                      <button 
+                        onClick={() => setLang('ko')}
+                        className={`flex-1 sm:flex-none px-4 py-1.5 text-sm font-bold rounded-md transition-all ${lang === 'ko' ? 'bg-emerald-500 text-white shadow-md' : 'text-slate-300 hover:text-white hover:bg-slate-700/50'}`}
+                      >
+                        한국어
+                      </button>
                     </div>
+                  </div>
+                  
+                  <div className="text-xs bg-slate-900/50 border border-slate-500/50 px-3 py-2 rounded-full text-slate-200 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {t.notice}
                   </div>
                 </div>
 
